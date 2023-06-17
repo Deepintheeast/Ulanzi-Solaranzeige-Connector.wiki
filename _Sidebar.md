@@ -1,3 +1,3 @@
-** Wiki **
+# Wiki
 
-* [Home] (https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki)
+* [Home](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki)
