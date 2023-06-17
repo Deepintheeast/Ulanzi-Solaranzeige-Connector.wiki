@@ -7,6 +7,7 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
 
 
 # Voraussetzungen
+## Was macht unser Script
 
 ## Was wird benötigt!?
 
@@ -17,3 +18,10 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
    zusätzlich müssen folgende Softwarepakete installiert werden:
    - `Paket 1`
    - `Paket 2`
+ - Daten in Solaranzeige bereitstellen
+
+## Ulanzi Firmware updaten
+
+## Script installieren
+
+## Script Ausführung als Dienst automatisieren
