@@ -1,1 +1,1 @@
-Welcome to the Ulanzi-Solaranzeige-Connector wiki!
+Willkommen zum Ulanzi-Solaranzeige-Connector Wiki!
