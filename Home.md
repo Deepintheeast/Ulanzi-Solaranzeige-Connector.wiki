@@ -7,7 +7,7 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
 
 
 # Voraussetzungen
-## Was macht unser Script
+## Was macht das Script
 
 ## Was wird benötigt!?
 
