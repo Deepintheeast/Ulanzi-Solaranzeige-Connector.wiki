@@ -24,6 +24,13 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
 
 ## Ulanzi Firmware updaten
 
+Um die, von Haus aus mit nicht unbedingt besonderen Fähigkeiten ausgestattete, Ulanzi für unsere Zwecke nutzen zu können bedarf es der Installation einer alternativen Firmware!
+Diese "Awtrix-light" genannte Firmware wird uns von "Blueforcer" unter  [https://github.com/Blueforcer/awtrix-light](https://github.com/Blueforcer/awtrix-light) zur Verfügung gestellt!
+
+**Vielen Dank auf diesem Wege für seine tolle Arbeit!** 👍
+
+Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk wird [hier gut beschrieben!](https://blueforcer.github.io/awtrix-light/#/quickstart)
+
 ## Script installieren
 
 ## Script Ausführung als Dienst automatisieren
