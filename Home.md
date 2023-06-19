@@ -42,6 +42,10 @@ Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk
 
 ## Daten in Solaranzeige bereitstellen
 
+Um die Daten als Topic dem MQTT Broker zur Verfügung zu stellen, müssen folgende Einstellungen in der **_user.config.php_** bzw. beim Multi-Regler-Betrieb in der entsprechenden **_"x".user.config.php_** getätigt werden!
+
+
+
 ## Script installieren
 
 ## Script Ausführung als Dienst automatisieren
