@@ -40,6 +40,8 @@ Diese "Awtrix-light" genannte Firmware wird uns von "Blueforcer" unter  [https:/
 
 Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk wird [hier gut beschrieben!](https://blueforcer.github.io/awtrix-light/#/quickstart)
 
+## Daten in Solaranzeige bereitstellen
+
 ## Script installieren
 
 ## Script Ausführung als Dienst automatisieren
