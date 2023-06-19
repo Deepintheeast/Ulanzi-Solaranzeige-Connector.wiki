@@ -43,3 +43,5 @@ Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk
 ## Script installieren
 
 ## Script Ausführung als Dienst automatisieren
+
+# Konfiguration
