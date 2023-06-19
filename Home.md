@@ -51,8 +51,8 @@ Um die Daten als Topic dem MQTT Broker zur Verfügung zu stellen, müssen folgen
 * `$MQTTKennwort = "";` bleibt in unseren Fall ungenutzt
 * `$MQTTSSL = false;` SSL benutzen wir ebenfalls nicht
 * `$MQTTKeepAlive = 60;`
-* `$MQTTGeraet = "ulanzi/phocos";` ulanzi ist der Topic unter dem unsere Daten liegen sollen, Phocos ist hier der Name des Wechselrichters(PhocosAnygrid) muss entsprechend an euren "Regler" (Wechselrichter) angepasst werden
-* `$MQTTAuswahl = "ulanzi/phocos/pv_leistung,ulanzi/phocos/wattstundengesamtheute,ulanzi/phocos/modus,ulanzi/phocos/batterie_strom";`
+* `$MQTTGeraet = "ulanzi/phocos";` "ulanzi" ist der Topic unter dem unsere Daten liegen sollen, "phocos" ist hier der Name des Wechselrichters(PhocosAnygrid) muss entsprechend an euren "Regler" (Wechselrichter) angepasst werden
+* `$MQTTAuswahl = "ulanzi/phocos/pv_leistung,ulanzi/phocos/wattstundengesamtheute,ulanzi/phocos/modus,ulanzi/phocos/batterie_strom";` hier werden die Werte angegeben welche an den Broker gesendet werden sollen. Die Werte werden mit vorangestelltem Inhalt aus "$MQTTGeraet" also in meinem Fall "ulanzi/phocos" einem "/" und dem Wert (zB. "pv_leistung") --> "/ulanzi/phocos/pv_leistung" eingegen. Mehrere Werte müssen duch ";" getrennt werden!
 
 
 ## Script installieren
