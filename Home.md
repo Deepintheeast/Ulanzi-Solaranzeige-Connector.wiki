@@ -44,7 +44,22 @@ Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk
 
 Um die Daten als Topic dem MQTT Broker zur Verfügung zu stellen, müssen folgende Einstellungen in der **_user.config.php_** bzw. beim Multi-Regler-Betrieb in der entsprechenden **_"x".user.config.php_** getätigt werden!
 
+* `$MQTT = true;` hiermit schalten wir MQTT an
+* `$MQTTBroker = "localhost";` unser Broker ist "localhost", also Solaranzeige selber
+* `$MQTTPort = 1883;` das ist der Port unter dem der Broker erreichbar ist
+* `$MQTTBenutzer = "";` bleibt in unseren Fall ungenutzt
+* `$MQTTKennwort = "";` bleibt in unseren Fall ungenutzt
+* `$MQTTSSL = false;` SSL benutzen wir ebenfalls nicht
+* `$MQTTKeepAlive = 60;`
+* `$MQTTGeraet = "ulanzi/phocos";` ulanzi ist der Topic unter dem unsere Daten liegen sollen, Phocos ist hier der Name des Wechselrichters(PhocosAnygrid) muss entsprechend an euren "Regler" (Wechselrichter) angepasst werden
+* `$MQTTAuswahl = "ulanzi/phocos/pv_leistung,ulanzi/phocos/wattstundengesamtheute,ulanzi/phocos/modus,ulanzi/phocos/batterie_strom";`
 
+
+## Script installieren
+
+## Script Ausführung als Dienst automatisieren
+
+# Konfiguration
 
 ## Script installieren
 
