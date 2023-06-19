@@ -59,7 +59,7 @@ Bei mir schaut das so aus:
  
 ![Ohne Titel](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/59a4f2b1-4bfe-4f0b-a37d-d61d22489b97)
 
-Zusätzlich zu dem oben in den Einstellungen verwendet Topic(Gerät) "phocos" ist hier noch ein 2. Topic "pylontech" vorhanden. Die Konfiguration weitere Topic's (Geräte) erfolgt wie oben beschrieben in der entsprechenden **_x.user.config.php_**!
+Zusätzlich zu dem oben in den Einstellungen verwendet Topic(Gerät) "phocos" ist hier noch ein 2. Topic "pylontech" vorhanden. Hier hole ich mir den Ladezustand (SOC) meiner Pylontech Akkus. Die Konfiguration weitere Topic's (Geräte) erfolgt wie oben beschrieben in der entsprechenden **_x.user.config.php_**!
 
 ## Script installieren
 
