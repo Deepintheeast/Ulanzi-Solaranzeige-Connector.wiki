@@ -11,4 +11,4 @@
    - [Script als Dienst automatisieren](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#script-ausf%C3%BChrung-als-dienst-automatisieren)
 
 
-* [Konfiguration](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#konfiguration)
+ * [Konfiguration](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#konfiguration)
