@@ -10,7 +10,7 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
 ## Was macht das Script
 Wie kommen die Daten ins Ulanzi!?
 
-Als erstes müssen wir in der Solaranzeige die "Regler" so konfigurieren das alle darzustellenden Daten unter einem gemeinsamen Topic an den internen (ein externer funktioniert auch!) MQTT Broker gesendet werden! (Beispiel zur Konfiguration findet Ihr im Bereich Installation)
+Als erstes müssen wir in der Solaranzeige die/den "Regler" so konfigurieren das alle darzustellenden Daten unter einem gemeinsamen Topic an den internen (ein externer funktioniert auch!) MQTT Broker gesendet werden! (Beispiel zur Konfiguration findet Ihr im Bereich Installation)
 Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt somit alle Daten automatisch vorgesetzt. Jetzt müssen die entsprechenden Daten nur noch etwas "schön" aufbereitet werden und in einem Format was unsere Ulanzi versteht per HTTP Request an diese versendet werden! Details dazu später!
 
 
