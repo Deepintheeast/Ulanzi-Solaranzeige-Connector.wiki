@@ -19,7 +19,7 @@ Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt so
 
 ## Was wird benötigt!?
 
- - Hardware -> [Ulanzi TC001 Pixel Clock](https://www.ulanzi.de/products/ulanzi-pixel-smart-uhr-2882?_pos=1&_psq=pixel&_ss=e&_v=1.0&ref=z6pvugfl)
+ - Hardware -> [Ulanzi TC001 Pixel Clock (Affiliate-Link)](https://www.ulanzi.de/products/ulanzi-pixel-smart-uhr-2882?_pos=1&_psq=pixel&_ss=e&_v=1.0&ref=z6pvugfl)
 
  - Software -> [aktuelle Solaranzeige Installation](https://solaranzeige.de)
 
