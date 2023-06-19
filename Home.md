@@ -52,8 +52,14 @@ Um die Daten als Topic dem MQTT Broker zur Verfügung zu stellen, müssen folgen
 * `$MQTTSSL = false;` SSL benutzen wir ebenfalls nicht
 * `$MQTTKeepAlive = 60;`
 * `$MQTTGeraet = "ulanzi/phocos";` "ulanzi" ist der Topic unter dem unsere Daten liegen sollen, "phocos" ist hier der Name des Wechselrichters(PhocosAnygrid) muss entsprechend an euren "Regler" (Wechselrichter) angepasst werden
-* `$MQTTAuswahl = "ulanzi/phocos/pv_leistung,ulanzi/phocos/wattstundengesamtheute,ulanzi/phocos/modus,ulanzi/phocos/batterie_strom";` hier werden die Werte angegeben welche an den Broker gesendet werden sollen. Die Werte werden mit vorangestelltem Inhalt aus "$MQTTGeraet" also in meinem Fall "ulanzi/phocos" einem "/" und dem Wert (zB. "pv_leistung") --> "/ulanzi/phocos/pv_leistung" eingegen. Mehrere Werte müssen duch ";" getrennt werden!
+* `$MQTTAuswahl = "ulanzi/phocos/pv_leistung,ulanzi/phocos/wattstundengesamtheute,ulanzi/phocos/modus,ulanzi/phocos/batterie_strom";` hier werden die Werte angegeben welche an den Broker gesendet werden sollen. Die Werte werden mit vorangestelltem Inhalt aus "$MQTTGeraet" also in meinem Fall "ulanzi/phocos" einem "/" und dem Wert (zB. "pv_leistung") --> "/ulanzi/phocos/pv_leistung" eingegen. Mehrere Werte müssen durch "," getrennt werden!
 
+Um zu testen ob überhaupt und auch die richtigen Daten ankommen empfehle ich den Einsatz des [MQTT Explorers](http://mqtt-explorer.com). Damit verbindet man sich einfach mit dem MQTT Broker auf Solaranzeige und kann recht komfortabel verfolgen was da so läuft. Es sollte nach einiger Zeit ein Topic `solaranzeige/ulanzi` mit den von uns konfigurierten Geräten und den entsprechenden Werten auftauchen.
+Bei mir schaut das so aus:
+ 
+![Ohne Titel](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/59a4f2b1-4bfe-4f0b-a37d-d61d22489b97)
+
+Zusätzlich zu dem oben in den Einstellungen verwendet Topic(Gerät) "phocos" ist hier noch ein 2. Topic "pylontech" vorhanden. Die Konfiguration weitere Topic's (Geräte) erfolgt wie oben beschrieben in der entsprechenden **_x.user.config.php_**!
 
 ## Script installieren
 
