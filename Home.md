@@ -14,7 +14,7 @@ Hier gibt es demnächst Informationen, Beschreibungen und Anleitungen zum Ulanzi
 Wie kommen die Daten ins Ulanzi!?
 
 Als erstes müssen wir in der Solaranzeige die/den "Regler" so konfigurieren das alle darzustellenden Daten unter einem gemeinsamen Topic an den internen (ein externer funktioniert auch!) MQTT Broker gesendet werden! ~~(Beispiel zur Konfiguration findet Ihr im Bereich Installation)~~
-Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt somit alle Daten automatisch vorgesetzt. Jetzt müssen die entsprechenden Daten nur noch etwas "schön" aufbereitet werden und in einem Format was unsere Ulanzi versteht per HTTP Request an diese versendet werden! Details dazu später!
+Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt somit alle Daten automatisch vorgesetzt. Jetzt müssen die entsprechenden Daten nur noch ausgewählt, etwas "schön" aufbereitet und in einem Format was unsere Ulanzi versteht, per HTTP Request an diese versendet werden! Details dazu später!
 
 
 ## Was wird benötigt!?
@@ -24,8 +24,8 @@ Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt so
  - Software -> [aktuelle Solaranzeige Installation](https://solaranzeige.de)
 
    zusätzlich müssen folgende Softwarepakete installiert werden:
+   - `sudo apt install pip`
    - `sudo pip3 install paho-mqtt`
-   - `sudo pip3 install requests`
 
  - Daten in Solaranzeige bereitstellen
 
@@ -62,13 +62,23 @@ Bei mir schaut das so aus:
 Zusätzlich zu dem oben in den Einstellungen verwendet Topic(Gerät) "phocos" ist hier noch ein 2. Topic "pylontech" vorhanden. Hier hole ich mir den Ladezustand (SOC) meiner Pylontech Akkus. Die Konfiguration weitere Topic's (Geräte) erfolgt wie oben beschrieben in der entsprechenden **_x.user.config.php_**!
 
 ## Script installieren
+Ich beschreibe hier die Installation des Scriptes in einem Unterordner "Scripts" im Heimatverzeichnis des Users "pi", also lautet der Pfad für das Script `/home/pi/scripts`! Das ist nicht unbedingt 100% Linuxkonform (Linux erwartet solche "User" Scripte eigentlich unter "/usr/local/bin") funktioniert aber problemlos und gibt mir etwas mehr Übersichtlichkeit!
+
+Als User "pi" einloggen und folgende Befehle auf der Konsole zur Installation des Scriptes abarbeiten.
+* `mkdir /home/pi/scripts` Verzeichnis "scripts" im Homeordner erstellen!
+* `cd /home/pi/scripts` in das Verzeichnis wechseln
+* `wget https://raw.githubusercontent.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/main/ulanziconnect.py` Script herunterladen
+* `chmod 755 /home/pi/scripts/ulanziconnect.py` Dateirechte anpassen
+* falls noch nicht gemacht jetzt die benötigten Bibliotheken installieren!
+   - `sudo apt install pip`
+   - `sudo pip3 install paho-mqtt`
+
+Damit wäre die Installation soweit abgeschlossen! Bevor wir jedoch das Script das erste mal starten müssen wir es noch konfigurieren!
+
+
+
 
 ## Script Ausführung als Dienst automatisieren
 
 # Konfiguration
 
-## Script installieren
-
-## Script Ausführung als Dienst automatisieren
-
-# Konfiguration
