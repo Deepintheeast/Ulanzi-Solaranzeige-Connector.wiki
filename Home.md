@@ -26,6 +26,7 @@ Das Script generiert einen MQTT Client und abboniert dieses Topic und bekommt so
    zusätzlich müssen folgende Softwarepakete installiert werden:
    - `sudo apt install pip`
    - `sudo pip3 install paho-mqtt`
+   - `sudo pip3 install logging`
 
  - Daten in Solaranzeige bereitstellen
 
@@ -72,6 +73,7 @@ Als User "pi" einloggen und folgende Befehle auf der Konsole zur Installation de
 * falls noch nicht gemacht jetzt die benötigten Bibliotheken installieren!
    - `sudo apt install pip`
    - `sudo pip3 install paho-mqtt`
+   - `sudo pip3 install logging`
 
 Damit wäre die Installation soweit abgeschlossen! Bevor wir jedoch das Script das erste mal starten müssen wir es noch konfigurieren!
 
