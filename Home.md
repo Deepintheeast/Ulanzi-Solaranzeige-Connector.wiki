@@ -77,10 +77,42 @@ Als User "pi" einloggen und folgende Befehle auf der Konsole zur Installation de
 
 Damit wäre die Installation soweit abgeschlossen! Bevor wir jedoch das Script das erste mal starten müssen wir es noch konfigurieren!
 
+## Script konfigurieren
+
+Dazu öffnen wir unser Script in einem Editor 
+- `mcedit /home/pi/scripts/ulanziconnector.py`
+
+und bearbeiten die folgende Einträge im oberen Teil des Scriptes:
+
+`# div. Einstellungen festlegen`
+
+`MQTT_HOST = "192.168.x.x"  # IP-Adresse oder Hostname des Brokers`
+ 
+`MQTT_PORT = 1883  # Port des Brokers`
+
+`MQTT_USER = ""  # Benutzername (falls nötig)`
+
+`MQTT_PASSWORD = ""  # Passwort (falls nötig)`
+
+`MQTT_TOPIC = "solaranzeige/ulanzi/#"  # Topic unter dem die Daten liegen`
+
+`MQTT_CLIENTNAME = "Ulanzi-Anzeige"  # Client name`
+
+`ULANZI_URL = "http://192.168.x.x" # Ulanzi URL`
+
+`LOG_DATEI = "/home/pi/scripts/ulanzi.log"`
+
+`LOG_LEVEL = "INFO"  # NOTSET =0, DEBUG =10, INFO =20, WARN =30, ERROR =40, and CRITICAL =50`
+
+
+`REGLER1_TOPIC = "solaranzeige/ulanzi/xxxx" # Topic Regler 1`
+
+`REGLER2_TOPIC = "solaranzeige/ulanzi/xxxx" # Topic Regler 2`
+
 
 
 
 ## Script Ausführung als Dienst automatisieren
 
-# Konfiguration
+# Konfiguration und Erweiterung
 
