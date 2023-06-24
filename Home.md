@@ -108,8 +108,11 @@ Beenden könnt Ihr das Programm mit "Strg+C"!
 Um das Script automatisch im Hintergrund laufen zu lassen, und damit es beim Neustart des Rasperry's auch gleich automatisch mit gestartet wird, bietet es sich an das ganze als "Dienst" zu verpacken.
 Wie das gemacht wird erkläre ich Euch hier:
 
+Wir loggen uns als User pi auf einer Konsole ein und erstellen als erstes unter "/etc/systemd/system" eine "systemd" Datei.
+
 `sudo mcedit /etc/systemd/system/ulanzi-connector.service`
 
+in diese kopieren wir folgenden Inhalt:
 ```
 [Unit]
 Description=Ulanzi-Solaranzeige-Connector Service
@@ -125,16 +128,29 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 ```
+jetzt noch die Rechte anpassen:
 
 `sudo chmod 644 /etc/systemd/system/ulanzi-connector.service`
 
+den "systemd" daemon durch ein reload mitteilen das es da was neues gibt!
+
 `sudo systemctl daemon-reload`
+
+jetzt unseren neuen Dienst "scharfschalten"!
 
 `sudo systemctl enable ulanzi-connector.service`
 
+Jetzt ist unser Dienst soweit eingerichtet und sollte beim nächsten Neustart automatisch gestartet werden!
+Möchte man den Dienst "händisch" starten gibt man folgenden Befehl ein:
+
 `sudo systemctl start ulanzi-connector.service`
 
+Ob der Dienst läuft oder nicht lässt sich über "status" abfragen.
+
 `sudo systemctl status ulanzi-connector.service`
+
+Des weiteren gibt es da noch `restart`, `stop` und noch ungefähr 22 weitere Parameter😉. Wer es genauer wissen will, dem empfehle ich einen Blick in die Man Page.
+`man systemctl` 
 
 
 ## weitere Werte zur Anzeige hinzufügen
