@@ -1,14 +1,14 @@
 # Wiki
 * [Home](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki)
 
- 1 [Voraussetzungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#voraussetzungen)
+ 1 [ Voraussetzungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#voraussetzungen)
    - [Was macht das Script](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#was-macht-unser-script)
    - [Was wird benötigt](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#was-wird-ben%C3%B6tigt)
 
- 2 [Installation](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#installation)
+ 2 [ Installation](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#installation)
    - [Ulanzi Firmware updaten](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#ulanzi-firmware-updaten)
    - [Script installieren](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#script-installieren)
    - [Script als Dienst automatisieren](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#script-ausf%C3%BChrung-als-dienst-automatisieren)
 
- 3 [Erweiterungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#erweiterungen)
+ 3 [ Erweiterungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#erweiterungen)
    - [weitere Werte zur Anzeige hinzufügen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#weitere-werte-zur-anzeige-hinzuf%C3%BCgen)
