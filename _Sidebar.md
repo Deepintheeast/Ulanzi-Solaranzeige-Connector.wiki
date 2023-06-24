@@ -12,3 +12,4 @@
 
 
  * [Erweiterungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#erweiterungen)
+   - [weitere Werte zur Anzeige hinzufügen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#weitere-werte-zur-anzeige-hinzuf%C3%BCgen)
