@@ -31,6 +31,8 @@ Diese "Awtrix-light" genannte Firmware wird uns von "Blueforcer" unter  [https:/
 
 Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk wird [hier gut beschrieben!](https://blueforcer.github.io/awtrix-light/#/quickstart)
 
+Auf der Ulanzi befinden sich einige Default"Anzeigen" wie "Uhrzeit" usw.. Alle nichtgewünschten müssen über das Tastenmenü der Ulanzi deaktiviert werden. Des weiteren kann man hier auch Einstellungen zu "Laufgeschwindikeit", "Helligkeit der Anzeige" etc. eingestellt werden!
+
 
 ## Script installieren
 Ich beschreibe hier die Installation des Scriptes in einem Unterordner "Scripts" im Heimatverzeichnis des Users "pi", also lautet der Pfad für das Script `/home/pi/scripts`! Das ist nicht unbedingt 100% Linuxkonform (Linux erwartet solche "User" Scripte eigentlich unter "/usr/local/bin") funktioniert aber problemlos und gibt mir etwas mehr Übersichtlichkeit!
