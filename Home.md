@@ -58,14 +58,12 @@ Dazu öffnen wir unser Script in einem Editor
 `mcedit /home/pi/scripts/ulanziconnector.py`
 
 und bearbeiten die folgende Einträge im oberen Teil des Scriptes:
+```
+SOLARANZEIGE_URL = "http://192.168.x.x" # URL der Solaranzeige
+ULANZI_URL = "http://192.168.x.x" # URL der Ulanzi Pixelclock
 
-`SOLARANZEIGE_URL = "http://192.168.x.x" # URL der Solaranzeige`
-
-`ULANZI_URL = "http://192.168.x.x" # URL der Ulanzi Pixelclock`
-
-
-`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")`
-
+WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")
+```
 Unter dem Punkt "WERTE" werden die anzuzeigenden Werte definiert! 
 Standardmäßig wird die "PV_Leisung"(`"solaranzeige,PV,Leistung"`) und der "Gesamttagesertrag"(`"solaranzeige,Summen,Wh_GesamtHeute"`) dargestellt. Diese sollten, falls der Name der Datenbank (solaranzeige) nicht geändert wurde ohne weitere Anpassungen funktionieren. Eine Erweiterung um weitere Werte wird im weiteren der Anleitung beschrieben.
 Für jeden darzustellenden Wert ist ein Eintrag in Form von 
@@ -74,15 +72,12 @@ Für jeden darzustellenden Wert ist ein Eintrag in Form von
 
  notwendig. Wie diese Werte heissen findet Ihr [hier beschrieben](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! Zusätzlich darzustellende Werte werden einfach, durch Komma getrennt, angefügt.
 Achtung, die Reihenfolge der Einträge bestimmt auch die Reihenfolge der Darstellung auf der Ulanzi.
-
-`START_ZEIT = "06:00" # Start der Darstellung der Werte auf Ulanzi-Clock`
-
-`STOP_ZEIT = "22:30" # Ende der Darstellung der Werte auf Ulanzi-Clock`
-
-`LOG_DATEI = "/home/pi/scripts/ulanzi.log" # Pfad und Name der Logdatei`
-
-`LOG_LEVEL = "INFO"  # NOTSET =0, DEBUG =10, INFO =20, WARN =30, ERROR =40, and CRITICAL =50`
-
+```
+START_ZEIT = "06:00" # Start der Darstellung der Werte auf Ulanzi-Clock
+STOP_ZEIT = "22:30" # Ende der Darstellung der Werte auf Ulanzi-Clock
+LOG_DATEI = "/home/pi/scripts/ulanzi.log" # Pfad und Name der Logdatei
+LOG_LEVEL = "INFO"  # NOTSET =0, DEBUG =10, INFO =20, WARN =30, ERROR =40, and CRITICAL =50`
+```
 Bei Loglevel **INFO** werden alle zur Fehlersuche wichtigen Informationen im Logfile gespeichert! Wenn Euer Script dann problemlos läuft hier dann **WARN** oder höher eintragen!
 
 Für die Darstellung der "Icon's" müssen diese auf der Ulanziclock heruntergeladen und gespeichert werden!
