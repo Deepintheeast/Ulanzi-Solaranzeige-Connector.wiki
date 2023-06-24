@@ -103,7 +103,8 @@ Habt Ihr alles richtig konfiguriert sollte auf der Konsole eine Ausgabe wie dies
 Beenden könnt Ihr das Programm mit "Strg+C"!
 
 ## Script Ausführung als Dienst automatisieren
-
+.....in Bearbeitung!.......
 # Erweiterungen
 
 ## weitere Werte zur Anzeige hinzufügen
+.....in Bearbeitung!.......
