@@ -154,3 +154,51 @@ Des weiteren gibt es da noch `restart`, `stop` und noch ungefähr 22 weitere Par
 
 ## weitere Werte zur Anzeige hinzufügen
 .....in Bearbeitung!.......
+
+Ok, so weit so gut!
+
+Die Anzeige läuft und wir sehen unsere ersten 2 Werte.
+Aber wir wollen doch mehr!?
+
+Kein Problem! Ich erkläre Euch jetzt an Hand von Beispielen wie sie bei mir laufen wie das geht!
+
+**Ausgangslage:**
+ - Wechselrichter: Phocos AnyGrid Regler 45,   Datenbankname `solaranzeige`
+ - BMS Akku: Pylontech US 3000C Regler 41,   Datenbankname `Pylontech`
+
+Als erstes Beispiel möchten wir den Ladezustand (SOC) unseres Akkus anzeigen:
+
+Den dazu notwendigen Wert bekommen wir aus der Datenbank `Pylontech`, das Measurment was wir dazu benötigen heisst `Batterie` und der Datenpunkt `SOC`. Woher wissen wir das? Ganz einfach: ["Steht alles hier drin!"](https://solaranzeige.de/phpBB3/viewforum.php?f=38&start=25)
+
+Weiter geht es:
+Wie wir ja schon wissen stehen alle Werte, die wir aus der entsprechenden Datenbank auslesen möchten, in der Variable "`WERTE"` in unserem Script. Aktuell schaut das so aus:
+
+`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")`
+
+Wie sollen da neue Werte hinzufügt werden, richtig das hatte wir auch schon:
+
+`"NameDatenbank,MEASUREMENT,DATENPUNKT"` so sollte es ausschauen, für unseren "SOC" also:
+
+`"Pylontech,Batterie,SOC"`
+
+Das hängen wir nun einfach mit einem Komma als Trennzeichen an unseren Eintrag in ´WERTE` dran, schaut dann so aus:
+
+`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute","Pylontech,Batterie,SOC")`
+
+In der Reihenfolge der Einträge erfolgt auch später die Anzeige! Das kann also hier entsprechend geändert werten!
+
+Um zu testen ob das soweit geklappt hat das Script von der Konsole aus starten. Falls Ihr es bereits als Dienst eigerichtet habt diesen erst beenden (`systemcl stop ulanzi-connector.service`)
+
+`/home/pi/scripts/ulanziconnect.py`
+
+Habt Ihr soweit alles richtig gemacht sollte eine Ausgabe wie diese erscheinen:
+
+![Nope](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/27284ab0-fc24-4e9a-b10c-fe92d8604aed)
+
+Ok, die letzten beiden Zeilen sagen uns das die Abfrage der Datenbank funktioniert hat, aber es gibt noch keine Auswertung für unseren "neuen Wert"!
+
+Und wie wir uns eine Auswertung dazu erstellen damit geht es weiter.
+
+
+
+
