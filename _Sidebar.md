@@ -9,6 +9,7 @@
    - [Ulanzi Firmware updaten](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#ulanzi-firmware-updaten)
    - [Script installieren](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#script-installieren)
    - [Script als Dienst automatisieren](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#script-ausf%C3%BChrung-als-dienst-automatisieren)
+   -
 
   * [Erweiterungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#erweiterungen)
    - [weitere Werte zur Anzeige hinzufügen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#weitere-werte-zur-anzeige-hinzuf%C3%BCgen)
