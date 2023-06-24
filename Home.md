@@ -106,3 +106,4 @@ Beenden könnt Ihr das Programm mit "Strg+C"!
 
 # Erweiterungen
 
+## weitere Werte zur Anzeige hinzufügen
