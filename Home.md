@@ -7,7 +7,7 @@ Eine der wichtigsten Änderungen in der aktuellen Version des Scriptes besteht d
 
 Dann werden die Daten entsprechend "hübsch" aufbereitet und in einem Format was unsere Ulanzi versteht, per HTTP Request an diese versendet! 
 
-Es können somit alle Daten eures "Reglers" wie ["in diesem Dokument beschrieben"](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! auf der Ulanzi Clock darstellt werden!
+Es können somit alle Daten eurer "Regler" wie ["in diesem Dokument beschrieben"](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! auf der Ulanzi Clock darstellt werden!
 
 
 ## Was wird benötigt!?
