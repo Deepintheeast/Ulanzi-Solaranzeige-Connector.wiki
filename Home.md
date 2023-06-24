@@ -87,7 +87,7 @@ Für die Darstellung der "Icon's" müssen diese auf der Ulanziclock heruntergela
 
 ![Icons](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/2554d54c-a9b9-4272-9d41-cb8a25a0ec13)
 
-Benötigt werden die Lametric Icons "27283" und "51301". Gern könnt ihr auch andere verwenden, eine "kleine" Auswahl findet Ihr z.Bsp.bei [Lametric](https://developer.lametric.com/icons). Möchtet ihr eigene Icons verwenden muss das entsprechend im Script angepasst werden! Wie das geht beschreibe ich im Bereich "Erweiterungen".
+Benötigt werden die Lametric Icons "27283" und "51301". Gern könnt ihr auch andere verwenden, eine "kleine" Auswahl findet Ihr z.Bsp.bei [Lametric](https://developer.lametric.com/icons). Möchtet ihr hier andere als die vom mir vorgegebenen Icons verwenden muss das entsprechend im Script angepasst werden! Wie das geht beschreibe ich im Bereich "Erweiterungen".
 
 Habt Ihr das soweit fertig ist es an der Zeit das Script das erste Mal zu starten!
 Gebt dazu auf der Konsole folgenden Befehl ein:
