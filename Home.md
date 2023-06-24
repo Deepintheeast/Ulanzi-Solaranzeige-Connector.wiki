@@ -96,21 +96,13 @@ Gebt dazu auf der Konsole folgenden Befehl ein:
 
 `/home/pi/scripts/ulanziconnect.py`
 
-Habt Ihr alles richtig konfiguriert sollte auf der Konsole eine Ausgabe wie diese:
-pi@solaranzeige:~/scripts $ ./ulanziconnect.py 
-True -> Solaranzeige verfügbar
-True -> Ulanzi verfügbar
-['solaranzeige', 'PV', 'Leistung']
-4983.86
-['solaranzeige', 'Summen', 'Wh_GesamtHeute']
-10260.8
-['solaranzeige', 'PV', 'Leistung']
-2610.36
-['solaranzeige', 'Summen', 'Wh_GesamtHeute']
-10260.8
-['solaranzeige', 'PV', 'Leistung']
-2610.36
+Habt Ihr alles richtig konfiguriert sollte auf der Konsole eine Ausgabe wie diese erscheinen und auf der Ulanzi das "Kino" beginnen:
+
+![first_start](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/a7fa13d9-69a4-4fda-a3f9-b73a146f0054)
+
+Beenden könnt Ihr das Programm mit "Strg+C"!
+
 ## Script Ausführung als Dienst automatisieren
 
-# Konfiguration und Erweiterung
+# Erweiterung
 
