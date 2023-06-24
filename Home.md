@@ -204,7 +204,7 @@ Was macht die "Auswertung"?
 Ganz einfach, es wird aus den Rückgabewerten der Datenbankabfrage der von gewünschte Wert "herausgepickt", entsprechend aufgearbeitet und an unsere Ulanzi weitergeschickt! Das ganze passiert in der `Funktion loop()` in unserem Script.
 
 Dazu werfen wir mal ein Blick auf die entsprechende Stelle unseres Scriptes:
-````
+```
 def loop():
 
     WERT = db_abfrage(DATENBANK,MEASUREMENT,DATENPUNKT)
@@ -222,9 +222,7 @@ def loop():
             "rainbow": bool(1),
             "duration": 3
         }
-        response = requests.post(url, json=data)
-        logging.info(f'{url},{data}')
-
+        ulanzi_senden(url,data)
     ################################## Ende Block Auswertung ##################################
 
     ################################# Beginn Block Auswertung #################################
@@ -240,15 +238,34 @@ def loop():
             "color": [252, 186, 3],
             "duration": 3
         }
-        response = requests.post(url, json=data)
-        logging.info(f'{url},{data}')
+        ulanzi_senden(url,data)
 
     ################################## Ende Block Auswertung ##################################
 
     else:
         print("Nope, keine Auswertung verfügbar für "+str(WERT[0])+","+str(WERT[1])+","+(WERT[2]))
-# Ende Funktion
-´´´
+# Ende Funktion Loop
+````
+Das ist also die Funktion loop(), ich habe einmal die Auswertungen als Blöcke markiert. Hier mal der Block welcher für die Auswertung des Wertes "PV-Leistung" zuständig ist:
+
+```
+ 1.     ################################# Beginn Block Auswertung #################################
+ 2.
+ 3.     if ((WERT[0])+","+(WERT[1])+","+(WERT[2])) == "solaranzeige,PV,Leistung":
+ 4.         print(WERT[3])
+ 5.
+ 6.         url = ULANZI_URL + "/api/custom?name="+(WERT[1])+"_"+(WERT[2])
+ 7.
+ 8.         data = {
+ 9.             "text": str(int(float(WERT[3]))) + " W",
+10.             "icon": 27283,
+11.             "rainbow": bool(1),
+12.             "duration": 3
+13.         }
+14.         ulanzi_senden(url,data)
+15.     ################################## Ende Block Auswertung ##################################
+```
+Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf nicht in das Script!
 
 
 
