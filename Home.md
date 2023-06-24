@@ -65,7 +65,7 @@ ULANZI_URL = "http://192.168.x.x" # URL der Ulanzi Pixelclock
 WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")
 ```
 Unter dem Punkt "WERTE" werden die anzuzeigenden Werte definiert! 
-Standardmäßig wird die "PV_Leisung"(`"solaranzeige,PV,Leistung"`) und der "Gesamttagesertrag"(`"solaranzeige,Summen,Wh_GesamtHeute"`) dargestellt. Diese sollten, falls der Name der Datenbank (solaranzeige) nicht geändert wurde ohne weitere Anpassungen funktionieren. Eine Erweiterung um weitere Werte wird im weiteren der Anleitung beschrieben.
+Standardmäßig wird die "PV_Leistung"(`"solaranzeige,PV,Leistung"`) und der "Gesamttagesertrag"(`"solaranzeige,Summen,Wh_GesamtHeute"`) dargestellt. Diese sollten, falls der Name der Datenbank (solaranzeige) nicht geändert wurde ohne weitere Anpassungen funktionieren. Eine Erweiterung um weitere Werte wird im weiteren der Anleitung beschrieben.
 Für jeden darzustellenden Wert ist ein Eintrag in Form von 
 
 `"NameDatenbank,MEASUREMENT,DATENPUNKT"`
