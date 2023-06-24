@@ -103,7 +103,6 @@ Habt Ihr alles richtig konfiguriert sollte auf der Konsole eine Ausgabe wie dies
 Beenden könnt Ihr das Programm mit "Strg+C"!
 
 ## Script Ausführung als Dienst automatisieren
-.....in Bearbeitung!.......
 
 Um das Script automatisch im Hintergrund laufen zu lassen, und damit es beim Neustart des Rasperry's auch gleich automatisch mit gestartet wird, bietet es sich an das ganze als "Dienst" zu verpacken.
 Wie das gemacht wird erkläre ich Euch hier:
