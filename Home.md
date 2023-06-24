@@ -199,6 +199,57 @@ Ok, die letzten beiden Zeilen sagen uns das die Abfrage der Datenbank funktionie
 
 Und wie wir uns eine Auswertung dazu erstellen damit geht es weiter.
 
+Was macht die "Auswertung"?
+
+Ganz einfach, es wird aus den Rückgabewerten der Datenbankabfrage der von gewünschte Wert "herausgepickt", entsprechend aufgearbeitet und an unsere Ulanzi weitergeschickt! Das ganze passiert in der `Funktion loop()` in unserem Script.
+
+Dazu werfen wir mal ein Blick auf die entsprechende Stelle unseres Scriptes:
+````
+def loop():
+
+    WERT = db_abfrage(DATENBANK,MEASUREMENT,DATENPUNKT)
+
+    ################################# Beginn Block Auswertung #################################
+
+    if ((WERT[0])+","+(WERT[1])+","+(WERT[2])) == "solaranzeige,PV,Leistung":
+        print(WERT[3])
+
+        url = ULANZI_URL + "/api/custom?name="+(WERT[1])+"_"+(WERT[2])
+
+        data = {
+            "text": str(int(float(WERT[3]))) + " W",
+            "icon": 27283,
+            "rainbow": bool(1),
+            "duration": 3
+        }
+        response = requests.post(url, json=data)
+        logging.info(f'{url},{data}')
+
+    ################################## Ende Block Auswertung ##################################
+
+    ################################# Beginn Block Auswertung #################################
+
+    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "solaranzeige,Summen,Wh_GesamtHeute":
+        print(WERT[3])
+
+        url = ULANZI_URL + "/api/custom?"+(WERT[1])+"_"+(WERT[2])
+
+        data = {
+            "text": str(round((float((WERT[3])) / 1000), 2))+" kWh",
+            "icon": 51301,
+            "color": [252, 186, 3],
+            "duration": 3
+        }
+        response = requests.post(url, json=data)
+        logging.info(f'{url},{data}')
+
+    ################################## Ende Block Auswertung ##################################
+
+    else:
+        print("Nope, keine Auswertung verfügbar für "+str(WERT[0])+","+str(WERT[1])+","+(WERT[2]))
+# Ende Funktion
+´´´
+
 
 
 
