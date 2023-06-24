@@ -265,7 +265,7 @@ Das ist also die Funktion loop(), ich habe einmal die Auswertungen als Blöcke m
 14.         ulanzi_senden(url,data)
 15.     ################################## Ende Block Auswertung ##################################
 ```
-Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf nicht in das Script!
+Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nicht in das eigentliche Script!
 
 
 
