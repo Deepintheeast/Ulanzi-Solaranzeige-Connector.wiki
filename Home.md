@@ -104,5 +104,5 @@ Beenden könnt Ihr das Programm mit "Strg+C"!
 
 ## Script Ausführung als Dienst automatisieren
 
-# Erweiterung
+# Erweiterungen
 
