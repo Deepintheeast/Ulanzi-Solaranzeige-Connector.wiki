@@ -66,7 +66,11 @@ und bearbeiten die folgende Einträge im oberen Teil des Scriptes:
 
 Unter dem Punkt "WERTE" werden die anzuzeigenden Werte definiert! 
 Standardmäßig wird die "PV_Leisung"(`"solaranzeige,PV,Leistung"`) und der "Gesamttagesertrag"(`"solaranzeige,Summen,Wh_GesamtHeute"`) dargestellt. Diese sollten, falls der Name der Datenbank (solaranzeige) nicht geändert wurde ohne weitere Anpassungen funktionieren. Eine Erweiterung um weitere Werte wird im weiteren der Anleitung beschrieben.
-Für jeden darzustellenden Wert ist ein Eintrag in Form von `"NameDatenbank,MEASUREMENT,DATENPUNKT"` notwendig. Wie diese Werte heissen findet Ihr [hier beschrieben](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! Zusätzlich darzustellende Werte werden einfach, durch Komma getrennt, angefügt.
+Für jeden darzustellenden Wert ist ein Eintrag in Form von 
+
+`"NameDatenbank,MEASUREMENT,DATENPUNKT"`
+
+ notwendig. Wie diese Werte heissen findet Ihr [hier beschrieben](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! Zusätzlich darzustellende Werte werden einfach, durch Komma getrennt, angefügt.
 Achtung, die Reihenfolge der Einträge bestimmt auch die Reihenfolge der Darstellung auf der Ulanzi.
 
 `START_ZEIT = "06:00" # Start der Darstellung der Werte auf Ulanzi-Clock`
