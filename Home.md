@@ -265,15 +265,15 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
  - Zeile 3: Die von der Datenbank abgerufenen Daten werden hier mit "solaranzeige,PV,Leistung" verglichen, passt das geht es in der nächsten Zeile weiter, wenn nicht geht es zum nächsten "Abfrage-Block"
  - Zeile 4 Hier wird der eigentliche Wert zur Kontrolle auf der Konsole ausgegeben.
  - Zeile 6 Hier wird die URL in dem von der Ulanzi erwarteten Format zusammengebaut (Bitte nichts daran ändern!)
- - Zeile 8-13 Hier nun endlich wird angegeben "was" und "wie" es auf der Ulanzi angezeigt werden soll. Das ganze muss(wird) im Json Format erzeugt werden.
+ - Zeile 8-13 Hier nun endlich wird angegeben "was" und "wie" es auf der Ulanzi angezeigt werden soll. Das ganze muss(wird) im Json Format erzeugt werden. Die einzelnen Wertepaare müssen dabei mit Kommas getrennt werden!
 
-     * Zeile 9
+     * Zeile 9 `"text": str(int(float(WERT[3]))) + " W",`hier wird nach dem `"text":` der darzustellende Wert erwartet. In unserem Beispiel also die "PV-Leistung", den Wert bekommen wir aus `(WERT[3])`, aber warum steht da noch soviel drumrum? Ganz einfach der Wert wird uns als "Zeichenfolge(String)" mit 2 Nachkommastellen von der Datenbankabfrage zurückgegeben. Ich möchte aber eine Ausgabe ohne Kommastellen! Betrachten wir mal das gesamte Konstrukt vor dem "+" Zeichen -> `str(int(float(WERT[3])))`. Solche Verschachtelungen von Befehlen werden immer von "innen" nach "aussen" abgearbeitet! Also ganz innen steht unser String in der Variable `(WERT[3])`, damit wir daran irgendwelche mathematischen Aktionen durchführen können müssen wir erst einmal eine "Zahl" daraus machen, das passsiert hiermit `(float(WERT[3])`, jetzt liegt der Wert als Flieskommazahl vor, um daraus eine "ganze" Zahl ohne Kommastellen zu erstellen verwenden wir diesen Befehl `int(float(WERT[3]))`. Ok, Kommastellen sind jetzt weg, da aber im Ulanzi eine "Zeichenfolge" und keine Zahl erwartet wird muss das ganze wieder in einen String umgewandelt werden -> `str(int(float(WERT[3])))`. Das darauf folgende "+" verkettet unseren String mit dem nachfolgenden (in "") stehenden "Leerzeichen" und dem folgenden "W" als Einheit für Watt. -> `"text": str(int(float(WERT[3]))) + " W",` das Komma am Ende ist zur Trennung zum nächsten Wertepaar notwendig! Ein weiteres Beispiel für eine solche mathematische Bearbeitung unseres Wertes ist: `str(round((float((WERT[3])) / 1000), 2))` hier wird der Wert durch 1000 geteilt und mit 2 Nachkommastellen umgewandelt, zB. für die Ausgabe in "KW"!
 
-     * Zeile 10 `"icon": 27183,` hier wird nach dem `:` die Nummer des gewünschten Icons angegeben (speichern des Icons auf der Ulanzi nicht vergessen!)
+     * Zeile 10 `"icon": 27183,` hier wird nach dem `"icon":` die Nummer des gewünschten Icons angegeben (speichern des Icons auf der Ulanzi nicht vergessen!)
 
      * Zeile 11 `"rainbow": bool(1),` im Beispiel wird damit die Schrift im "Rainboweffekt" dargestellt! Soll nur ein "einfacher" farbiger Text dargestellt werden den Eintrag komplett durch `"color": [252, 186, 3],` ersetzen. In den `[]` steht hierbei der R,G,B Wert der gewünschten Farbe! Diese kann man sich einfach zB. [hier erstellen](https://www.colorspire.com/rgb-color-wheel/) und anschließend die R G und B werte durch "," getrennt in die [] setzen!
 
-     * Zeile 12 `"duration": 3` hier wird nach dem `:` die Dauer der Anzeige in Sekunden angegeben, 3-5 ist ein guter Wert.
+     * Zeile 12 `"duration": 3` hier wird nach dem `"duration":` die Dauer der Anzeige in Sekunden angegeben, 3-5 ist ein guter Wert.
 
  - Zeile 14: die fertig bearbeiteten Daten werden an die Ulanzi gesendet
 
