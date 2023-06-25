@@ -55,7 +55,7 @@ Damit wäre die Installation soweit abgeschlossen! Bevor wir jedoch das Script d
 ## Script konfigurieren
 
 Dazu öffnen wir unser Script in einem Editor 
-`mcedit /home/pi/scripts/ulanziconnector.py`
+`mcedit /home/pi/scripts/ulanziconnect.py`
 
 und bearbeiten die folgende Einträge im oberen Teil des Scriptes:
 ```
