@@ -279,7 +279,7 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
 
 .....
 
-Und so schaut dann die fertige Auswertung für "Pylontech,Batteri,SOC" aus:
+Und so schaut dann die fertige Auswertung für "Pylontech,Batterie,SOC" aus:
 
 ````
     ################################# Beginn Block Auswertung #################################
