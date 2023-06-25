@@ -265,11 +265,16 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
  - Zeile 3: Die von der Datenbank abgerufenen Daten werden hier mit "solaranzeige,PV,Leistung" verglichen, passt das geht es in der nächsten Zeile weiter, wenn nicht geht es zum nächsten "Abfrage-Block"
  - Zeile 4 Hier wird der eigentliche Wert zur Kontrolle auf der Konsole ausgegeben.
  - Zeile 6 Hier wird die URL in dem von der Ulanzi erwarteten Format zusammengebaut (Bitte nichts daran ändern!)
- - Zeile 8-13 Hier nun endlich wird angegeben "was" und "wie" es auf der Ulanzi angezeigt werden soll. Das ganze muss im Json Format erzeugt werden.
+ - Zeile 8-13 Hier nun endlich wird angegeben "was" und "wie" es auf der Ulanzi angezeigt werden soll. Das ganze muss(wird) im Json Format erzeugt werden.
+
      * Zeile 9
-     * Zeile 10
-     * Zeile 11
-     * Zeile 12
+
+     * Zeile 10 `"icon": 27183,` hier wird nach dem `:` die Nummer des gewünschten Icons angegeben (speichern des Icons auf der Ulanzi nicht vergessen!)
+
+     * Zeile 11 `"rainbow": bool(1),` im Beispiel wird damit die Schrift im "Rainboweffekt" dargestellt! Soll nur ein "einfacher" farbiger Text dargestellt werden den Eintrag komplett durch `"color": [252, 186, 3],` ersetzen. In den `[]` steht hierbei der R,G,B Wert der gewünschten Farbe! Diese kann man sich einfach zB. [hier erstellen](https://www.colorspire.com/rgb-color-wheel/) und anschließend die R G und B werte durch "," getrennt in die [] setzen!
+
+     * Zeile 12 `"duration": 3` hier wird nach dem `:` die Dauer der Anzeige in Sekunden angegeben, 3-5 ist ein guter Wert.
+
  - Zeile 14: die fertig bearbeiteten Daten werden an die Ulanzi gesendet
 
 .....
