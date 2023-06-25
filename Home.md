@@ -265,7 +265,11 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
  - Zeile 3: Die von der Datenbank abgerufenen Daten werden hier mit "solaranzeige,PV,Leistung" verglichen, passt das geht es in der nächsten Zeile weiter, wenn nicht geht es zum nächsten "Abfrage-Block"
  - Zeile 4 Hier wird der eigentliche Wert zur Kontrolle auf der Konsole ausgegeben.
  - Zeile 6 Hier wird die URL in dem von der Ulanzi erwarteten Format zusammengebaut (Bitte nichts daran ändern!)
- - Zeile 8-13
+ - Zeile 8-13 Hier nun endlich wird angegeben "was" und "wie" es auf der Ulanzi angezeigt werden soll. Das ganze muss im Json Format erzeugt werden.
+     * Zeile 9
+     * Zeile 10
+     * Zeile 11
+     * Zeile 12
  - Zeile 14: die fertig bearbeiteten Daten werden an die Ulanzi gesendet
 
 .....
