@@ -31,7 +31,7 @@ Diese "Awtrix-light" genannte Firmware wird uns von "Blueforcer" unter  [https:/
 
 Das Flashen der neuen Firmware und die Einbindung der Ulanzi ins eigene Netzwerk wird [hier gut beschrieben!](https://blueforcer.github.io/awtrix-light/#/quickstart)
 
-Auf der Ulanzi befinden sich einige Default "Anzeigen" wie "Uhrzeit" usw.. Alle nichtgewünschten müssen über das Tastenmenü der Ulanzi deaktiviert werden. Des weiteren kann man hier auch Einstellungen zu "Laufgeschwindikeit", "Helligkeit der Anzeige" etc. eingestellt werden!
+Auf der Ulanzi befinden sich einige Default "Anzeigen" wie "Uhrzeit" usw.. Alle nichtgewünschten müssen über das Tastenmenü der Ulanzi deaktiviert werden. Des weiteren kann man hier auch Einstellungen zu "Laufgeschwindikeit", "Helligkeit der Anzeige" etc. eingestellt werden! [Details dazu "Hier"!](https://blueforcer.github.io/awtrix-light/#/onscreen)
 
 
 ## Script installieren
@@ -268,4 +268,25 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
  - Zeile 8-13
  - Zeile 14: die fertig bearbeiteten Daten werden an die Ulanzi gesendet
 
+.....
 
+Und so schaut dann die fertige Auswertung für "Pylontech,Batteri,SOC" aus:
+
+````
+    ################################# Beginn Block Auswertung #################################
+
+    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "Pylontech,Batterie,SOC":
+        print(WERT[3])
+
+        url = ULANZI_URL + "/api/custom?"+(WERT[1])+"_"+(WERT[2])
+
+        data = {
+            "text": (WERT[3])+" %",
+            "icon": 53451,
+            "color": [0, 255, 0],
+            "duration": 3
+        }
+        ulanzi_senden(url,data)
+
+    ################################## Ende Block Auswertung ##################################
+```
