@@ -284,7 +284,7 @@ Und so schaut dann die fertige Auswertung für "Pylontech,Batterie,SOC" aus:
 ````
     ################################# Beginn Block Auswertung #################################
 
-    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "Pylontech,Batterie,SOC":
+    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "solaranzeige,Batterie,SOC":
         print(WERT[3])
 
         url = ULANZI_URL + "/api/custom?"+(WERT[1])+"_"+(WERT[2])
