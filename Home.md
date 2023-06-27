@@ -277,11 +277,32 @@ Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nich
 
  - Zeile 14: die fertig bearbeiteten Daten werden an die Ulanzi gesendet
 
-.....
+So, ich hoffe Ihr habt halbwegs "verstanden" wie das ganze funktioniert! Weiter geht es mit Beispielen zur Darstellung weiterer Werte auf Euer Ulanzi!
 
-Und so schaut dann die fertige Auswertung für "Pylontech,Batterie,SOC" aus:
 
-````
+# Beispiel-Auswertungen
+
+## SOC Batterieladezustand Beispiel 1
+
+"Einfache" Auswertung für "solaranzeige,Batterie,SOC" hier z.Bsp für [KOSTAL Plenticore Wechselrichter [Regler 17]](https://solaranzeige.de/phpBB3/viewtopic.php?t=1999).
+
+Damit die Daten aus der Datenbank abgeholt werden muss die Variable 
+
+`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")` 
+
+in unserem Script um folgenden Eintrag erweitert werden: **"solaranzeige,Batterie,SOC"**
+
+Das schaut dann fertig so aus:
+
+`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Batterie,SOC","solaranzeige,Summen,Wh_GesamtHeute")`
+
+Der Eintrag wurde hier an zweiter Stelle eingefügt da auch eine Darstellung an 2. Stelle direkt nach der "aktuellen PV-Leistung erfolgen soll! Bitte dabei darauf achten das die einzelnen Einträge jeweils durch ein Komma "," getrennt sein müssen! (siehe Beispiel)
+
+Um user Scipt um die dazugehörige "Auswertung" zu erweitern fügen wir den folgenden Codeblock an besten zwischen den bereits vorhanden Auswertungen (entspricht Zeile 108) ein. 
+
+**Wichtig** ist dabei, das die **Einrückungen (Leerzeichen am Anfang der Zeilen) nicht verändert** werden und adäquat zu den vorhandenen "Auswertungen" sein müssen! 
+
+```
     ################################# Beginn Block Auswertung #################################
 
     elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "solaranzeige,Batterie,SOC":
@@ -299,3 +320,78 @@ Und so schaut dann die fertige Auswertung für "Pylontech,Batterie,SOC" aus:
 
     ################################## Ende Block Auswertung ##################################
 ```
+Benötigt werden hierzu das "lametric" Icon 53451, bitte im Ulanzi download und speichern nicht vergessen!
+
+
+
+## SOC Batterieladezustand Beispiel 2
+
+Bei diesem Beispiel erfolgt die Anzeige des SOC etwas "verspielter"!
+So werden je nach Ladezustand verschiedene, dem Ladezustand der Akkus angepasste, Icons angezeigt!
+
+Dafür bitte den folgenden Codeblock verwenden:
+```
+    ################################# Beginn Block Auswertung #################################
+
+    elif (wert[0])+","+(wert[1])+","+(wert[2]) == "solaranzeige,Batterie,SOC":
+        print(wert[3])
+
+        url = ulanzi_url + "/api/custom?"+(wert[1])+"_"+(wert[2])
+
+        if int(wert[3]) >= 1 and int(wert[3]) <= 10:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 12832,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+        elif int(wert[3]) >= 11 and int(wert[3]) <= 30:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 6359,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+        elif int(wert[3]) >= 31 and int(wert[3]) <= 50:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 6360,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+        elif int(wert[3]) >= 51 and int(wert[3]) <= 70:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 6361,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+        elif int(wert[3]) >= 71 and int(wert[3]) <= 90:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 6362,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+        elif int(wert[3]) >= 91 and int(wert[3]) <= 100:
+            data = {
+                "text": (wert[3]) + " %",
+                "icon": 6363,
+                "color": [154, 250, 10],
+                "duration": 5
+            }
+            funktionen.ulanzi_senden(url,data)
+
+    ################################## Ende Block Auswertung ##################################
+```
+Benötigt werden hierzu die "lametric" Icon's 12832, 6359, 6360, 6361, 6362 und 6363 bitte im Ulanzi download und speichern nicht vergessen!
