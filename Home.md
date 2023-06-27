@@ -284,7 +284,7 @@ So, ich hoffe Ihr habt halbwegs "verstanden" wie das ganze funktioniert! Weiter 
 
 ## SOC Batterieladezustand Beispiel 1
 
-"Einfache" Auswertung für "solaranzeige,Batterie,SOC" hier z.Bsp für [KOSTAL Plenticore Wechselrichter [Regler 17]](https://solaranzeige.de/phpBB3/viewtopic.php?t=1999).
+"Einfache" Auswertung für "solaranzeige,Batterie,SOC" hier z.Bsp für [KOSTAL Plenticore Wechselrichter [Regler 17]](https://solaranzeige.de/phpBB3/viewtopic.php?t=1999) und alle anderen die den entsprechenden Wert in der Datenbank "solaranzeige", dem Measurement "Batterie" und den Datenpunkt "SOC" finden! Alle anderen müssen diese 3 Werte entsprechend Ihrer Konfiguration anpassen!
 
 Damit die Daten aus der Datenbank abgeholt werden muss die Variable 
 
@@ -345,7 +345,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 11 and int(wert[3]) <= 30:
             data = {
@@ -354,7 +354,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 31 and int(wert[3]) <= 50:
             data = {
@@ -363,7 +363,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 51 and int(wert[3]) <= 70:
             data = {
@@ -372,7 +372,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 71 and int(wert[3]) <= 90:
             data = {
@@ -381,7 +381,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 91 and int(wert[3]) <= 100:
             data = {
@@ -390,7 +390,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            funktionen.ulanzi_senden(url,data)
+            ulanzi_senden(url,data)
 
     ################################## Ende Block Auswertung ##################################
 ```
