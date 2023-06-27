@@ -12,3 +12,5 @@
 
  3 [ Erweiterungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#erweiterungen)
    - [weitere Werte zur Anzeige hinzufügen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#weitere-werte-zur-anzeige-hinzuf%C3%BCgen)
+
+ 4 [Beispiel Auswertungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-auswertungen)
