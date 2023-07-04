@@ -43,6 +43,7 @@ Als User "pi" einloggen und folgende Befehle auf der Konsole zur Installation de
 * `mkdir /home/pi/scripts` Verzeichnis "scripts" im Homeordner erstellen!
 * `cd /home/pi/scripts` in das Verzeichnis wechseln
 * `wget https://raw.githubusercontent.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/main/ulanziconnect.py` Script herunterladen
+* `wget https://raw.githubusercontent.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/main/funktionen.py` 
 * `chmod 755 /home/pi/scripts/ulanziconnect.py` Dateirechte anpassen
 * falls noch nicht gemacht jetzt die benötigten Bibliotheken installieren!
    - `sudo apt install pip`
