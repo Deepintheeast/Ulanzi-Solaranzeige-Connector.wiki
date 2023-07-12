@@ -14,3 +14,6 @@
    - [weitere Werte zur Anzeige hinzufügen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#weitere-werte-zur-anzeige-hinzuf%C3%BCgen)
 
  4 [Beispiel Auswertungen](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-auswertungen)
+   * [SOC Batterieladezustand Beispiel 1](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#soc-batterieladezustand-beispiel-1)
+   * [SOC Batterieladezustand Beispiel 2](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#soc-batterieladezustand-beispiel-2)
+   * [Beispiel Anzeige Aussentemperatur](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-anzeige-aussentemperatur)
