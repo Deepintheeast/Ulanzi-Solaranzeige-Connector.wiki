@@ -60,12 +60,12 @@ Dazu öffnen wir unser Script in einem Editor
 
 und bearbeiten die folgende Einträge im oberen Teil des Scriptes:
 ```
-SOLARANZEIGE_URL = "http://192.168.x.x" # URL der Solaranzeige
-ULANZI_URL = "http://192.168.x.x" # URL der Ulanzi Pixelclock
+solaranzeige_url = "http://192.168.x.x" # URL der Solaranzeige
+ulanzi_url = "http://192.168.x.x" # URL der Ulanzi Pixelclock
 
-WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")
+werte = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")
 ```
-Unter dem Punkt "WERTE" werden die anzuzeigenden Werte definiert! 
+Unter dem Punkt "werte" werden die anzuzeigenden Werte definiert! 
 Standardmäßig wird die "PV_Leistung"(`"solaranzeige,PV,Leistung"`) und der "Gesamttagesertrag"(`"solaranzeige,Summen,Wh_GesamtHeute"`) dargestellt. Diese sollten, falls der Name der Datenbank (solaranzeige) nicht geändert wurde ohne weitere Anpassungen funktionieren. Eine Erweiterung um weitere Werte wird im weiteren der Anleitung beschrieben.
 Für jeden darzustellenden Wert ist ein Eintrag in Form von 
 
@@ -74,10 +74,10 @@ Für jeden darzustellenden Wert ist ein Eintrag in Form von
  notwendig. Wie diese Werte heissen findet Ihr [hier beschrieben](https://solaranzeige.de/phpBB3/viewforum.php?f=38)! Zusätzlich darzustellende Werte werden einfach, durch Komma getrennt, angefügt.
 Achtung, die Reihenfolge der Einträge bestimmt auch die Reihenfolge der Darstellung auf der Ulanzi.
 ```
-START_ZEIT = "06:00" # Start der Darstellung der Werte auf Ulanzi-Clock
-STOP_ZEIT = "22:30" # Ende der Darstellung der Werte auf Ulanzi-Clock
-LOG_DATEI = "/home/pi/scripts/ulanzi.log" # Pfad und Name der Logdatei
-LOG_LEVEL = "INFO"  # NOTSET =0, DEBUG =10, INFO =20, WARN =30, ERROR =40, and CRITICAL =50`
+start_zeit = "06:00" # Start der Darstellung der Werte auf Ulanzi-Clock
+stop_zeit = "22:30" # Ende der Darstellung der Werte auf Ulanzi-Clock
+log_datei = "/home/pi/scripts/ulanzi.log" # Pfad und Name der Logdatei
+log_level = "INFO"  # NOTSET =0, DEBUG =10, INFO =20, WARN =30, ERROR =40, and CRITICAL =50`
 ```
 Bei Loglevel **INFO** werden alle zur Fehlersuche wichtigen Informationen im Logfile gespeichert! Wenn Euer Script dann problemlos läuft hier dann **WARN** oder höher eintragen!
 
@@ -167,9 +167,9 @@ Als erstes Beispiel möchten wir den Ladezustand (SOC) unseres Akkus anzeigen:
 Den dazu notwendigen Wert bekommen wir aus der Datenbank `Pylontech`, das Measurment was wir dazu benötigen heisst `Batterie` und der Datenpunkt `SOC`. Woher wissen wir das? Ganz einfach: ["Steht alles hier drin!"](https://solaranzeige.de/phpBB3/viewforum.php?f=38&start=25)
 
 Weiter geht es:
-Wie wir ja schon wissen stehen alle Werte, die wir aus der entsprechenden Datenbank auslesen möchten, in der Variable "`WERTE"` in unserem Script. Aktuell schaut das so aus:
+Wie wir ja schon wissen stehen alle Werte, die wir aus der entsprechenden Datenbank auslesen möchten, in der Variable "`werte"` in unserem Script. Aktuell schaut das so aus:
 
-`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")`
+`werte = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")`
 
 Wie sollen da neue Werte hinzufügt werden, richtig das hatte wir auch schon:
 
@@ -177,9 +177,9 @@ Wie sollen da neue Werte hinzufügt werden, richtig das hatte wir auch schon:
 
 `"Pylontech,Batterie,SOC"`
 
-Das hängen wir nun einfach mit einem Komma als Trennzeichen an unseren Eintrag in ´WERTE` dran, schaut dann so aus:
+Das hängen wir nun einfach mit einem Komma als Trennzeichen an unseren Eintrag in ´werte` dran, schaut dann so aus:
 
-`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute","Pylontech,Batterie,SOC")`
+`werte = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute","Pylontech,Batterie,SOC")`
 
 In der Reihenfolge der Einträge erfolgt auch später die Anzeige! Das kann also hier entsprechend geändert werten!
 
@@ -202,64 +202,72 @@ Ganz einfach, es wird aus den Rückgabewerten der Datenbankabfrage der von gewü
 Dazu werfen wir mal ein Blick auf die entsprechende Stelle unseres Scriptes:
 ```
 def loop():
-
-    WERT = db_abfrage(DATENBANK,MEASUREMENT,DATENPUNKT)
+    wert = funktionen.db_abfrage(datenbank, measurement, datenpunkt, solaranzeige_url)
+    logging.info({wert})
 
     ################################# Beginn Block Auswertung #################################
 
-    if ((WERT[0])+","+(WERT[1])+","+(WERT[2])) == "solaranzeige,PV,Leistung":
-        print(WERT[3])
+    if ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,PV,Leistung":
+        print(wert[3])
 
-        url = ULANZI_URL + "/api/custom?name="+(WERT[1])+"_"+(WERT[2])
+        url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
 
         data = {
-            "text": str(int(float(WERT[3]))) + " W",
+            "text": str(int(float(wert[3]))) + " W",
             "icon": 27283,
             "rainbow": bool(1),
+            # "lifetime": 20,
             "duration": 3
         }
-        ulanzi_senden(url,data)
+        funktionen.ulanzi_senden(url, data)
+
     ################################## Ende Block Auswertung ##################################
 
     ################################# Beginn Block Auswertung #################################
 
-    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "solaranzeige,Summen,Wh_GesamtHeute":
-        print(WERT[3])
+    elif (wert[0]) + "," + (wert[1]) + "," + (wert[2]) == "solaranzeige,Summen,Wh_GesamtHeute":
+        print(wert[3])
 
-        url = ULANZI_URL + "/api/custom?"+(WERT[1])+"_"+(WERT[2])
+        url = ulanzi_url + "/api/custom?" + (wert[1]) + "_" + (wert[2])
 
         data = {
-            "text": str(round((float((WERT[3])) / 1000), 2))+" kWh",
+            "text": str(round((float((wert[3])) / 1000), 2)) + " kWh",
             "icon": 51301,
             "color": [252, 186, 3],
-            "duration": 3
+            # "lifetime": 20,
+            # "pushIcon": 1,
+            "duration": 4
         }
-        ulanzi_senden(url,data)
+        funktionen.ulanzi_senden(url, data)
 
     ################################## Ende Block Auswertung ##################################
 
+
     else:
-        print("Nope, keine Auswertung verfügbar für "+str(WERT[0])+","+str(WERT[1])+","+(WERT[2]))
+        logging.info('  Keine passende Abfrage oder Fehler in Abfrage!?')
+        print("Nope, keine Auswertung verfügbar für " + str(wert[0]) + "," + str(wert[1]) + "," + (wert[2]))
 # Ende Funktion Loop
 ````
 Das ist also die Funktion loop(), ich habe einmal die Auswertungen als Blöcke markiert. Hier mal der Block welcher für die Auswertung des Wertes "PV-Leistung" zuständig ist:
 
 ```
- 1.     ################################# Beginn Block Auswertung #################################
- 2.
- 3.     if ((WERT[0])+","+(WERT[1])+","+(WERT[2])) == "solaranzeige,PV,Leistung":
- 4.         print(WERT[3])
- 5.
- 6.         url = ULANZI_URL + "/api/custom?name="+(WERT[1])+"_"+(WERT[2])
- 7.
- 8.         data = {
- 9.             "text": str(int(float(WERT[3]))) + " W",
-10.             "icon": 27283,
-11.             "rainbow": bool(1),
-12.             "duration": 3
-13.         }
-14.         ulanzi_senden(url,data)
-15.     ################################## Ende Block Auswertung ##################################
+1.     ################################# Beginn Block Auswertung #################################
+2. 
+3.     if ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,PV,Leistung":
+4.         print(wert[3])
+5. 
+6.         url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
+7. 
+8.         data = {
+9.             "text": str(int(float(wert[3]))) + " W",
+10.            "icon": 27283,
+11.            "rainbow": bool(1),
+12.            "duration": 3
+13.        }
+14.        funktionen.ulanzi_senden(url, data)
+15.
+16.    ################################## Ende Block Auswertung ##################################
+
 ```
 Achtung! Die Nummerierung der Zeilen dient nur zur Erläuterung und darf so nicht in das eigentliche Script!
 
@@ -289,13 +297,13 @@ So, ich hoffe Ihr habt halbwegs "verstanden" wie das ganze funktioniert! Weiter 
 
 Damit die Daten aus der Datenbank abgeholt werden muss die Variable 
 
-`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")` 
+`werte = ("solaranzeige,PV,Leistung","solaranzeige,Summen,Wh_GesamtHeute")` 
 
 in unserem Script um folgenden Eintrag erweitert werden: **"solaranzeige,Batterie,SOC"**
 
 Das schaut dann fertig so aus:
 
-`WERTE = ("solaranzeige,PV,Leistung","solaranzeige,Batterie,SOC","solaranzeige,Summen,Wh_GesamtHeute")`
+`werte = ("solaranzeige,PV,Leistung","solaranzeige,Batterie,SOC","solaranzeige,Summen,Wh_GesamtHeute")`
 
 Der Eintrag wurde hier an zweiter Stelle eingefügt da auch eine Darstellung an 2. Stelle direkt nach der "aktuellen PV-Leistung erfolgen soll! Bitte dabei darauf achten das die einzelnen Einträge jeweils durch ein Komma "," getrennt sein müssen! (siehe Beispiel)
 
@@ -306,18 +314,18 @@ Um user Scipt um die dazugehörige "Auswertung" zu erweitern fügen wir den folg
 ```
     ################################# Beginn Block Auswertung #################################
 
-    elif (WERT[0])+","+(WERT[1])+","+(WERT[2]) == "solaranzeige,Batterie,SOC":
-        print(WERT[3])
+    elif (wert[0])+","+(wert[1])+","+(wert[2]) == "solaranzeige,Batterie,SOC":
+        print(wert[3])
 
-        url = ULANZI_URL + "/api/custom?"+(WERT[1])+"_"+(WERT[2])
+        url = ULANZI_URL + "/api/custom?"+(wert[1])+"_"+(wert[2])
 
         data = {
-            "text": (WERT[3])+" %",
+            "text": (wert[3])+" %",
             "icon": 53451,
             "color": [0, 255, 0],
             "duration": 3
         }
-        ulanzi_senden(url,data)
+        funktionen.ulanzi_senden(url,data)
 
     ################################## Ende Block Auswertung ##################################
 ```
@@ -346,7 +354,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 11 and int(wert[3]) <= 30:
             data = {
@@ -355,7 +363,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 31 and int(wert[3]) <= 50:
             data = {
@@ -364,7 +372,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 51 and int(wert[3]) <= 70:
             data = {
@@ -373,7 +381,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 71 and int(wert[3]) <= 90:
             data = {
@@ -382,7 +390,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
         elif int(wert[3]) >= 91 and int(wert[3]) <= 100:
             data = {
@@ -391,7 +399,7 @@ Dafür bitte den folgenden Codeblock verwenden:
                 "color": [154, 250, 10],
                 "duration": 5
             }
-            ulanzi_senden(url,data)
+            funktionen.ulanzi_senden(url,data)
 
     ################################## Ende Block Auswertung ##################################
 ```
