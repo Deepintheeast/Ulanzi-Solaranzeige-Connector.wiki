@@ -338,7 +338,7 @@ Benötigt werden hierzu das "lametric" Icon 53451, bitte im Ulanzi download und 
 Bei diesem Beispiel erfolgt die Anzeige des SOC etwas "verspielter"!
 So werden je nach Ladezustand verschiedene, dem Ladezustand der Akkus angepasste, Icons angezeigt!
 
-Dafür bitte den folgenden Codeblock verwenden:
+Dafür bitte den Eintrag in "werte=" wie im Beispiel 1 vornehmen und den folgenden Codeblock verwenden:
 ```
     ################################# Beginn Block Auswertung #################################
 
