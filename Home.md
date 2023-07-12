@@ -404,3 +404,38 @@ Dafür bitte den folgenden Codeblock verwenden:
     ################################## Ende Block Auswertung ##################################
 ```
 Benötigt werden hierzu die "lametric" Icon's 12832, 6359, 6360, 6361, 6362 und 6363 bitte im Ulanzi download und speichern nicht vergessen!
+
+
+## Beispiel Anzeige Aussentemperatur 
+
+Habt Ihr die Wetterdaten von "OpenWeatherMap.org", gemäß der [Anleitung](https://solaranzeige.de/phpBB3/download/Wetterdaten.pdf) in Euer System eingebunden, lassen sich diese Daten natürlich auch problemlos auf Euer Ulanzi darstellen.
+Die entsprechenden Werte wie Temperatur, Luftdruck, Luftfeuchte , etc. findet Ihr in der Datenbank unter "solaranzeige,aktuellesWetter"!
+
+Um wie im Beispiel die Temperatur anzuzeigen ergänzen wir als erstes unseren Parameter `"werte= "` um `"solaranzeige,aktuellesWetter,Temperatur"` Diesen Eintrag einfach durch ein "Komma" ans Ende der vorhanden Werte vor dem `"`anhängen. Damit weiss unser Script das es diese Daten aus der Datenbank holen und zur weiteren Auswertung zur Verfügung stellen soll.
+
+Für die einfache Darstellung der Temperatur als durchlaufender Schriftzug "Aussentemp.: 28 °C" im "rainbow mode" bitte folgende Auswertung am Ende oder zwischen den vorhanden Auswertungsblöcken einfügen.
+
+Selbstverständlich steht es Euch frei die Darstellung der Ausgabe an Eure Wünsche anzupassen! 
+
+Eine Beschreibung aller dafür möglichen Parameter findet Ihr [hier.](https://blueforcer.github.io/awtrix-light/#/api)
+
+
+
+````
+    ################################# Beginn Block Auswertung #################################
+
+    elif ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,aktuellesWetter,Temperatur":
+        print(wert[3])
+
+        url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
+
+        data = {
+            "text": "Aussentemp.: "+str(round(float(wert[3])))+"°C",
+            "repeat": 2,
+            "rainbow": bool(1),
+            #"duration": 5
+        }
+        funktionen.ulanzi_senden(url, data)
+
+    ################################## Ende Block Auswertung ##################################
+```
