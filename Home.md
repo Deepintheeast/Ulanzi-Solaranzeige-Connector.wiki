@@ -421,7 +421,7 @@ Eine Beschreibung aller dafür möglichen Parameter findet Ihr [hier.](https://b
 
 
 
-````
+```
     ################################# Beginn Block Auswertung #################################
 
     elif ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,aktuellesWetter,Temperatur":
@@ -436,6 +436,36 @@ Eine Beschreibung aller dafür möglichen Parameter findet Ihr [hier.](https://b
             #"duration": 5
         }
         funktionen.ulanzi_senden(url, data)
+
+    ################################## Ende Block Auswertung ##################################
+```
+
+## Beispiel Anzeige "Status Laden" über "Indikator 1"
+
+Indikator 1 das sind die 3 LED's welche die obere rechte Ecke des Displays bilden. Hier lassen sich recht einfach und vor allen "permanent" diverse Statusanzeigen darstellen.
+Im Beispiel werten wir aus ob gerade ein Ladestrom fließt was ja gleichzeitig bedeutet das unser Akku geladen wird! Ist das der Fall dann blinken die LED's in Grün! Hier hat man noch viel Spielraum für weitere Optionen, zB. Blinkfrequenz abhängig vom Ladestrom, Anzeige in "Rot" wenn Akku entladen, etc..
+```
+    ################################# Beginn Block Auswertung #################################
+
+    elif (wert[0]) + "," + (wert[1]) + "," + (wert[2]) == "solaranzeige,Batterie,Strom":
+        print(wert[3])
+
+        url = ulanzi_url + '/api/indicator1'
+
+        if round(float(wert[3])) == 0:
+            data = {
+                "color": [0, 0, 0]
+            }
+
+            funktionen.ulanzi_senden(url, data)
+
+        else:
+            data = {
+                "color": [0, 255, 0],  #Definition Farbe
+                "blink": 1200.         #Definition Blinkfrequenz 
+            }
+
+            funktionen.ulanzi_senden(url, data)
 
     ################################## Ende Block Auswertung ##################################
 ```
