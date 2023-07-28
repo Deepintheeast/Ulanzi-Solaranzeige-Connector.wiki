@@ -469,3 +469,47 @@ Im Beispiel werten wir aus ob gerade ein Ladestrom fließt was ja gleichzeitig b
 
     ################################## Ende Block Auswertung ##################################
 ```
+
+## Beispiel Anzeige "Status Wechselrichter" über "Indikator 3" und Fehlermeldung über "Notifikation"
+
+Indikator 3 das sind die 3 LED's welche die untere rechte Ecke des Displays bilden. Hier lassen sich recht einfach und vor allen "permanent" diverse Statusanzeigen darstellen. Bei der "Notifikation" handelt es sich um eine "permanent" Über das Display laufende Mitteilung die in diesem Fall durch "drücken der mittleren Taste" am Display bestätigt und damit zurück gesetzt wird.
+Angezeigt werden in diesem Beispiel folgende Zustände des WR. Indikator 3 "blau" -> WR im Netzmodus, "grün" -> WR im Batteriemodus, "rot" -> WR im Fehlermodus. Ist der WR im Fehlermodus wird gleichzeitig eine entsprechende "Notifikation" ausgegeben!
+
+
+```
+    ################################# Beginn Block Auswertung #################################
+
+    elif (wert[0]) + "," + (wert[1]) + "," + (wert[2]) == "solaranzeige,Service,IntModus":
+        print(wert[3])
+
+        url = ulanzi_url + '/api/indicator3'
+
+        if (wert[3]) == "3":  # Batteriemodus
+            data = {
+                "color": [0, 255, 0]
+            }
+            funktionen.ulanzi_senden(url, data)
+
+        elif (wert[3]) == "4":  # Line(Netz)modus
+            data = {
+                "color": [0, 0, 255]
+            }
+            funktionen.ulanzi_senden(url, data)
+
+        elif (wert[3]) == "5":  # Error(Fehler)modus
+            data = {
+                "color": [255, 0, 0],
+                "blink": 100
+            }
+            funktionen.ulanzi_senden(url, data)
+
+            url = ulanzi_url + '/api/notify'
+            data = {
+                "text": "Achtung! Wechselrichter befindet sich im Fehlermodus! Bitte überprüfen! ",
+                "color": [255, 0, 0],
+                "hold": bool(1)
+            }
+            funktionen.ulanzi_senden(url, data)
+
+    ################################## Ende Block Auswertung ##################################
+````
