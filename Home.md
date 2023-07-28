@@ -473,7 +473,7 @@ Im Beispiel werten wir aus ob gerade ein Ladestrom fließt was ja gleichzeitig b
 ## Beispiel Anzeige "Status Wechselrichter" über "Indikator 3" und Fehlermeldung über "Notifikation"
 
 Indikator 3 das sind die 3 LED's welche die untere rechte Ecke des Displays bilden. Hier lassen sich recht einfach und vor allen "permanent" diverse Statusanzeigen darstellen. Bei der "Notifikation" handelt es sich um eine "permanent" über das Display laufende Mitteilung die in diesem Fall durch "drücken der mittleren Taste" am Display bestätigt und erst damit zurück gesetzt wird.
-Angezeigt werden in diesem Beispiel folgende Zustände des WR. Indikator 3 in "blau" -> WR im Netzmodus, in "grün" -> WR im Batteriemodus, in "rot" -> WR im Fehlermodus. Ist der WR im Fehlermodus wird gleichzeitig eine entsprechende "Notifikation" ausgegeben!
+Angezeigt werden in diesem Beispiel folgende Zustände des WR. Indikator 3 in "blau" -> WR im Netzmodus, in "grün" -> WR im Batteriemodus, in "rot-blinkend" -> WR im Fehlermodus. Ist der WR im Fehlermodus wird gleichzeitig eine entsprechende "Notifikation" ausgegeben!
 
 
 ```
