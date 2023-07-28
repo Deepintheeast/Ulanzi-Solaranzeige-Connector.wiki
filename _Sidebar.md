@@ -17,4 +17,5 @@
    * [SOC Batterieladezustand Beispiel 1](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#soc-batterieladezustand-beispiel-1)
    * [SOC Batterieladezustand Beispiel 2](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#soc-batterieladezustand-beispiel-2)
    * [Beispiel Anzeige Aussentemperatur](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-anzeige-aussentemperatur)
-   * [Beispiel Anzeige Status Laden über Indikator-1](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-anzeige-status-laden-%C3%BCber-indikator-1)
+   * [Beispiel Anzeige "Status Laden" über "Indikator 1"](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-anzeige-status-laden-%C3%BCber-indikator-1)
+   * [Beispiel Anzeige "Status Wechselrichter" über "Indikator 3" und Fehlermeldung über "Notifikation"](https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/wiki#beispiel-anzeige-status-wechselrichter-%C3%BCber-indikator-3-und-fehlermeldung-%C3%BCber-notifikation)
