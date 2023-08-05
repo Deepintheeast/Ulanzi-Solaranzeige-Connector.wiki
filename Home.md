@@ -519,3 +519,9 @@ Ist der WR im Fehlermodus wird gleichzeitig eine entsprechende "Notifikation" au
 
     ################################## Ende Block Auswertung ##################################
 ````
+
+
+## Neue Übergangseffekte mit awtrix-light 0.72
+
+https://github.com/Deepintheeast/Ulanzi-Solaranzeige-Connector/assets/136626582/6a199851-4b31-4e89-bb62-38726a2defce
+
