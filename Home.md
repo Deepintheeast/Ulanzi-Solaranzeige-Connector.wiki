@@ -210,7 +210,7 @@ def loop():
     if ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,PV,Leistung":
         print(wert[3])
 
-        url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
+        url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 
         data = {
             "text": str(int(float(wert[3]))) + " W",
@@ -228,7 +228,7 @@ def loop():
     elif (wert[0]) + "," + (wert[1]) + "," + (wert[2]) == "solaranzeige,Summen,Wh_GesamtHeute":
         print(wert[3])
 
-        url = ulanzi_url + "/api/custom?" + (wert[1]) + "_" + (wert[2])
+        url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 
         data = {
             "text": str(round((float((wert[3])) / 1000), 2)) + " kWh",
@@ -256,7 +256,7 @@ Das ist also die Funktion loop(), ich habe einmal die Auswertungen als Blöcke m
 3.     if ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,PV,Leistung":
 4.         print(wert[3])
 5. 
-6.         url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
+6.         url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 7. 
 8.         data = {
 9.             "text": str(int(float(wert[3]))) + " W",
@@ -317,7 +317,7 @@ Um user Scipt um die dazugehörige "Auswertung" zu erweitern fügen wir den folg
     elif (wert[0])+","+(wert[1])+","+(wert[2]) == "solaranzeige,Batterie,SOC":
         print(wert[3])
 
-        url = ULANZI_URL + "/api/custom?"+(wert[1])+"_"+(wert[2])
+        url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 
         data = {
             "text": (wert[3])+" %",
@@ -345,7 +345,7 @@ Dafür bitte den Eintrag in "werte=" wie im Beispiel 1 vornehmen und den folgend
     elif (wert[0])+","+(wert[1])+","+(wert[2]) == "solaranzeige,Batterie,SOC":
         print(wert[3])
 
-        url = ulanzi_url + "/api/custom?"+(wert[1])+"_"+(wert[2])
+        url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 
         if int(wert[3]) >= 1 and int(wert[3]) <= 10:
             data = {
@@ -427,7 +427,7 @@ Eine Beschreibung aller dafür möglichen Parameter findet Ihr [hier.](https://b
     elif ((wert[0]) + "," + (wert[1]) + "," + (wert[2])) == "solaranzeige,aktuellesWetter,Temperatur":
         print(wert[3])
 
-        url = ulanzi_url + "/api/custom?name=" + (wert[1]) + "_" + (wert[2])
+        url = ulanzi_url + "/api/custom?name="+(wert[1])+(wert[2])
 
         data = {
             "text": "Aussentemp.: "+str(round(float(wert[3])))+"°C",
