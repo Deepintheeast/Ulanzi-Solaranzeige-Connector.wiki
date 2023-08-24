@@ -1,6 +1,21 @@
 # Willkommen zum Ulanzi->Solaranzeige Connector Wiki!
 
 
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+# **Achtung Wiki noch nicht an Version 0.40 angepasst !**
+
+
+
 # Voraussetzungen
 ## Was macht das Script
 Eine der wichtigsten Änderungen in der aktuellen Version des Scriptes besteht darin, das wir die anzuzeigenden Daten direkt aus der jeweiligen Datenbank holen!
